@@ -1,0 +1,37 @@
+[
+  {
+    "id": "exp-101",
+    "title": "Grocery Shopping",
+    "amount": 125.50,
+    "category": "Food",
+    "date": "2026-07-15"
+  },
+  {
+    "id": "exp-102",
+    "title": "Electric Bill",
+    "amount": 75.00,
+    "category": "Utilities",
+    "date": "2026-07-18"
+  },
+  {
+    "id": "exp-103",
+    "title": "Monthly Bus Pass",
+    "amount": 45.00,
+    "category": "Transport",
+    "date": "2026-07-20"
+  },
+  {
+    "id": "exp-104",
+    "title": "Movie Tickets",
+    "amount": 30.00,
+    "category": "Entertainment",
+    "date": "2026-07-25"
+  },
+  {
+    "id": "exp-105",
+    "title": "Weekly Organic Produce",
+    "amount": 64.25,
+    "category": "Food",
+    "date": "2026-07-28"
+  }
+]

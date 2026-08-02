@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Smart Expense Tracker API",
+    "description": "Postman Collection for testing Smart Expense Tracker REST API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get All Expenses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/expenses",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses"]
+        }
+      }
+    },
+    {
+      "name": "Filter Expenses by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/expenses?category=Food",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses"],
+          "query": [
+            { "key": "category", "value": "Food" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Expense Summary",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/expenses/summary",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses", "summary"]
+        }
+      }
+    },
+    {
+      "name": "Search Expenses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/expenses/search?q=Grocery",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses", "search"],
+          "query": [
+            { "key": "q", "value": "Grocery" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add New Expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Dinner with Client\",\n  \"amount\": 85.50,\n  \"category\": \"Food\",\n  \"date\": \"2026-08-01\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/expenses",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses"]
+        }
+      }
+    },
+    {
+      "name": "Delete Expense by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/expenses/exp-104",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "expenses", "exp-104"]
+        }
+      }
+    }
+  ]
+}
