@@ -1,0 +1,208 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Smart Expense Tracker API",
+    "version": "1.0.0",
+    "description": "REST API to manage personal expenses, filter by category, calculate total summaries, and search expenses."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/api/expenses": {
+      "get": {
+        "summary": "View all expenses (with optional filtering)",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Filter expenses by category (case-insensitive)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Search keyword in title or category",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of expenses retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "count": { "type": "integer", "example": 2 },
+                    "data": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Expense" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add a new expense",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/NewExpense" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Expense created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Expense created successfully" },
+                    "data": { "$ref": "#/components/schemas/Expense" }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/expenses/summary": {
+      "get": {
+        "summary": "Calculate total expenses overall and breakdown by category",
+        "responses": {
+          "200": {
+            "description": "Expense summary calculations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "totalAmount": { "type": "number", "example": 339.75 },
+                        "totalCount": { "type": "integer", "example": 5 },
+                        "byCategory": {
+                          "type": "object",
+                          "additionalProperties": { "type": "number" },
+                          "example": {
+                            "Food": 189.75,
+                            "Utilities": 75.0,
+                            "Transport": 45.0,
+                            "Entertainment": 30.0
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/expenses/search": {
+      "get": {
+        "summary": "Search expenses by keyword",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search term matching title or category",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results"
+          },
+          "400": {
+            "description": "Missing search query parameter"
+          }
+        }
+      }
+    },
+    "/api/expenses/{id}": {
+      "get": {
+        "summary": "Get a specific expense by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Expense details found" },
+          "404": { "description": "Expense not found" }
+        }
+      },
+      "delete": {
+        "summary": "Delete an expense by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Expense deleted successfully" },
+          "404": { "description": "Expense not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Expense": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "example": "exp-101" },
+          "title": { "type": "string", "example": "Grocery Shopping" },
+          "amount": { "type": "number", "example": 125.50 },
+          "category": { "type": "string", "example": "Food" },
+          "date": { "type": "string", "example": "2026-07-15" }
+        }
+      },
+      "NewExpense": {
+        "type": "object",
+        "required": ["title", "amount", "category", "date"],
+        "properties": {
+          "id": { "type": "string", "description": "Optional unique ID. System generates UUID if omitted.", "example": "custom-001" },
+          "title": { "type": "string", "example": "Grocery Shopping" },
+          "amount": { "type": "number", "example": 125.50 },
+          "category": { "type": "string", "example": "Food" },
+          "date": { "type": "string", "example": "2026-07-15" }
+        }
+      }
+    }
+  }
+}
